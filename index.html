@@ -408,7 +408,7 @@
         <a class="nav-link" href="#produk" data-go="akun">Akun</a>
         <a class="nav-link" href="#produk" data-go="skin">Skin</a>
         <a class="nav-link" href="#produk" data-go="cape">Cape</a>
-        <a class="nav-link" href="#produk" data-go="server">Server Setup</a>
+        <a class="nav-link" href="#produk" data-go="server">Server</a>
         <a class="nav-link cta" href="https://wa.me/6283192215487?text=Halo%20Min,%20saya%20mau%20tanya%20tentang%20toko" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat</a>
       </div>
     </div>
@@ -514,7 +514,7 @@
           <li><a data-go="akun"><i class="fas fa-user-circle"></i> Akun Minecraft</a></li>
           <li><a data-go="skin"><i class="fas fa-palette"></i> Skin</a></li>
           <li><a data-go="cape"><i class="fas fa-flag"></i> Cape</a></li>
-          <li><a data-go="server"><i class="fas fa-server"></i> Server Setup <small style="opacity:.8">(coming soon)</small></a></li>
+          <li><a data-go="server"><i class="fas fa-server"></i> Server</a></li>
           <li><a href="https://wa.me/6283192215487?text=Halo%20Min,%20saya%20mau%20tanya%20tentang%20toko" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp +62 831-9221-5487</a></li>
         </ul>
       </div>
@@ -592,7 +592,7 @@
       price: 15000
     },
     {
-      group: 'akun', tag: 'Minecraft Realms', name: 'Minecraft Realms',
+      group: 'server', tag: 'Minecraft Realms', name: 'Minecraft Realms',
       img: 'poster/realms.jpg',                  // 📷 POSTER
       rating: '4.9', sold: '90+', stock: 15,
       desc: 'Minecraft Realms: server pribadi untuk main bareng teman-temanmu.',
@@ -630,10 +630,10 @@
   ];
 
   const groups = {
-    akun: { title: 'Akun Minecraft', sub: 'Java & Bedrock, Bedrock for Windows, Microsoft Kosongan, Realms', icon: 'fa-user-circle', chip: 'Akun' },
+    akun: { title: 'Akun Minecraft', sub: 'Java & Bedrock, Bedrock for Windows, Microsoft Kosongan', icon: 'fa-user-circle', chip: 'Akun' },
     skin: { title: 'Skin', sub: 'Custom Skin & Hybrid Skin', icon: 'fa-palette', chip: 'Skin' },
     cape: { title: 'Cape', sub: 'Home, Menace, Copper, Aurora, Builder', icon: 'fa-flag', chip: 'Cape' },
-    server: { title: 'Server Setup', sub: 'Jasa setup server Minecraft', icon: 'fa-server', chip: 'Server Setup', soon: true },
+    server: { title: 'Server', sub: 'Minecraft Realms', icon: 'fa-server', chip: 'Server' },
   };
 
   const rp = n => 'Rp ' + n.toLocaleString('id-ID');
@@ -695,8 +695,8 @@
           ? `<div class="soon-card">
                <div class="soon-icon"><i class="fas fa-server"></i></div>
                <span class="soon-badge"><i class="fas fa-hourglass-half"></i> COMING SOON</span>
-               <b>Server Setup segera hadir</b>
-               <p>Layanan setup server Minecraft sedang kami siapkan. Pantau terus info terbarunya di sosial media kami!</p>
+               <b>Segera hadir</b>
+               <p>Kategori ini sedang kami siapkan. Pantau terus info terbarunya di sosial media kami!</p>
              </div>`
           : `<div class="products">${items.map(buildProduct).join('')}</div>`}
       </div>`;
