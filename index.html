@@ -85,7 +85,7 @@
     @keyframes drift-2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(100px,-70px); } }
     @keyframes drift-3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-120px,60px) scale(1.2); } }
     /* partikel blok rumput Minecraft (ada yang blur = terkesan jauh) */
-    .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particles { position: absolute; left: 0; width: 100%; z-index: 0; pointer-events: none; overflow: hidden; } /* posisi & tinggi diatur JS: hanya di bawah sampul */
     .particle { position: absolute; image-rendering: pixelated; animation: pdrift 24s ease-in-out infinite; will-change: translate; user-select: none; }
     /* hanya mengambang pelan & bergeser ke samping (tanpa lompat / berputar) */
     @keyframes pdrift {
@@ -463,7 +463,7 @@
 </div>
 </section>
 
-<!-- partikel blok Minecraft (di atas sampul, di bawah konten) -->
+<!-- partikel blok Minecraft: hanya di bawah sampul hero, di belakang konten -->
 <div class="particles" id="particles"></div>
 
 <div class="wrap">
@@ -845,23 +845,37 @@
   (function () {
     const host = document.getElementById('particles');
     if (!host) return;
-    const small = innerWidth < 700;
-    const layers = [
-      { n: small ? 2 : 4, size: [48, 70],   blur: 5,   op: .30, dur: [34, 46] }, // jauh (blur, paling lambat)
-      { n: small ? 1 : 2, size: [76, 100],  blur: 2,   op: .42, dur: [26, 36] }, // tengah
-      { n: 1,             size: [110, 130], blur: 0,   op: .55, dur: [20, 28] }, // dekat (tajam)
-    ];
+    const hero = document.querySelector('.hero-wrap');
+    const footer = document.querySelector('footer');
+
+    // area partikel = dari batas bawah sampul sampai footer
+    function layout() {
+      const top = hero.offsetTop + hero.offsetHeight;
+      host.style.top = top + 'px';
+      host.style.height = Math.max(0, footer.offsetTop - top) + 'px';
+    }
+    layout();
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+
     const rnd = (a, b) => a + Math.random() * (b - a);
-    layers.forEach(L => {
-      for (let i = 0; i < L.n; i++) {
-        const img = document.createElement('img');
-        img.src = GRASS_IMG; img.alt = ''; img.className = 'particle';
-        const s = rnd(L.size[0], L.size[1]);
-        const dir = Math.random() < .5 ? -1 : 1;
-        img.style.cssText = `width:${s}px;height:${s}px;left:${rnd(2, 92)}%;top:${rnd(8, 90)}%;opacity:${L.op};filter:blur(${L.blur}px);--dx:${dir * rnd(60, 130)}px;--dy:${rnd(5, 10)}px;animation-duration:${rnd(L.dur[0], L.dur[1])}s;animation-delay:${-rnd(0, 25)}s;`;
-        host.appendChild(img);
-      }
-    });
+    const n = innerWidth < 700 ? 4 : 7;
+    // semua blur & kecil supaya tidak mengganggu (terkesan jauh)
+    const types = [
+      { size: [38, 54], blur: 4,   op: .30, dur: [38, 52] },
+      { size: [52, 68], blur: 2.5, op: .36, dur: [32, 44] },
+    ];
+    for (let i = 0; i < n; i++) {
+      const T = types[i % types.length];
+      const img = document.createElement('img');
+      img.src = GRASS_IMG; img.alt = ''; img.className = 'particle';
+      const s = rnd(T.size[0], T.size[1]);
+      const dir = Math.random() < .5 ? -1 : 1;
+      const y = ((i + .5) / n) * 100 + rnd(-4, 4);          // disebar merata dari atas ke bawah
+      img.style.cssText = `width:${s}px;height:${s}px;left:${rnd(3, 93)}%;top:${y}%;opacity:${T.op};filter:blur(${T.blur}px);--dx:${dir * rnd(60, 120)}px;--dy:${rnd(5, 9)}px;animation-duration:${rnd(T.dur[0], T.dur[1])}s;animation-delay:${-rnd(0, 30)}s;`;
+      host.appendChild(img);
+    }
   })();
 
   // ——— LOGO & LOADER ———
