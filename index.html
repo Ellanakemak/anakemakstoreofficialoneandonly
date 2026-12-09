@@ -237,7 +237,7 @@
     .buy:hover { background: linear-gradient(135deg, #3d7bff, var(--blue)); transform: translateY(-2px); box-shadow: 0 14px 28px rgba(47,107,255,.4); }
 
     /* ——— TESTIMONIALS ——— */
-    .testi-section { margin: 30px 0 80px; overflow: hidden; }
+    .testi-section { margin: 30px 0 36px; overflow: hidden; }
     .testi-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 26px; gap: 12px; }
     .testi-track-wrap { position: relative; margin-bottom: 16px; padding: 4px 0 10px; }
     .testi-track-wrap::before, .testi-track-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none; }
@@ -277,7 +277,7 @@
     /* ——— FOOTER ——— */
     footer { position: relative; z-index: 1; background: linear-gradient(135deg, #16328f 0%, #1f55e0 55%, #2a8ff0 100%); color: #e9f1ff; overflow: hidden; }
     footer::before { content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.14), transparent 70%); top: -180px; right: -100px; animation: drift-1 20s ease-in-out infinite; }
-    .footer-main { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding: 56px 0 40px; position: relative; }
+    .footer-main { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding: 56px 0 40px; position: relative; }
     .footer-brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-head); font-weight: 700; font-size: 20px; color: #fff; margin-bottom: 14px; }
     .footer-brand img { width: 42px; height: 42px; image-rendering: pixelated; background: #fff; border-radius: 12px; padding: 4px; }
     .footer-about { font-size: 14px; line-height: 1.75; color: #d2e2ff; max-width: 380px; }
@@ -308,6 +308,142 @@
     .toast-info { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
     @keyframes toast-in { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
     @keyframes toast-out { to { transform: translateX(120%); opacity: 0; } }
+
+
+    /* ——— IKON KUSTOM (cape = jubah, skin = baju) ——— */
+    .ico-cape { width: 1em; height: 1em; fill: currentColor; vertical-align: -.125em; display: inline-block; }
+    .footer-links .ico-cape { width: 14px; height: 14px; opacity: .8; }
+
+    /* ——— KEUNGGULAN ——— */
+    .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 10px 0 56px; }
+    .perk { background: rgba(255,255,255,.92); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px; transition: transform .3s, box-shadow .3s, border-color .3s; }
+    .perk:hover { transform: translateY(-5px); border-color: var(--border-blue); box-shadow: var(--shadow-md); }
+    .perk-ic { width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(135deg, #19b45a, #3fd582); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; box-shadow: 0 8px 16px rgba(25,180,90,.25); }
+    .perk b { font-family: var(--font-head); font-size: 15px; line-height: 1.3; color: var(--text); }
+    .perk p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+    /* ——— BLOK INFO (SnK, keamanan, FAQ, dll) ——— */
+    .info-block { margin-bottom: 56px; scroll-margin-top: 90px; }
+    .info-lead { font-size: 14px; color: var(--text-mid); max-width: 720px; margin: -6px 0 22px; }
+    .sec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .sec-card { background: rgba(255,255,255,.94); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); display: flex; gap: 14px; }
+    .sec-ic { flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, var(--sky), var(--blue)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 8px 16px rgba(47,107,255,.25); }
+    .sec-card.warn .sec-ic { background: linear-gradient(135deg, #ffb347, #f5a524); box-shadow: 0 8px 16px rgba(245,165,36,.3); }
+    .sec-card.danger .sec-ic { background: linear-gradient(135deg, #ff7a90, #ff3b5c); box-shadow: 0 8px 16px rgba(255,59,92,.28); }
+    .sec-card b { display: block; font-family: var(--font-head); font-size: 16px; margin-bottom: 3px; }
+    .sec-card p { font-size: 13.5px; color: var(--text-mid); line-height: 1.65; }
+
+    .video-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: center; background: rgba(255,255,255,.94); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); }
+    .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, var(--blue-deep), var(--blue)); border: 1px solid var(--border); }
+    .video-frame iframe, .video-frame img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+    .video-play { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(18,37,77,.25); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .25s; }
+    .video-play:hover { background: rgba(18,37,77,.1); }
+    .video-play span { width: 68px; height: 68px; border-radius: 50%; background: #fff; color: var(--blue); font-size: 24px; display: flex; align-items: center; justify-content: center; padding-left: 4px; box-shadow: 0 14px 30px rgba(18,37,77,.35); transition: transform .25s; }
+    .video-play:hover span { transform: scale(1.1); }
+    .video-info b { font-family: var(--font-head); font-size: 20px; display: block; margin-bottom: 8px; }
+    .video-info p { font-size: 14px; color: var(--text-mid); margin-bottom: 16px; }
+    .btn-link { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 14px; background: linear-gradient(135deg, var(--blue), var(--blue-dim)); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 10px 20px rgba(47,107,255,.28); transition: all .25s; border: 0; cursor: pointer; font-family: inherit; }
+    .btn-link:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(47,107,255,.4); }
+    .btn-link.ghost { background: #fff; color: var(--blue); border: 1px solid var(--border-blue); box-shadow: var(--shadow-sm); }
+    .btn-link.wa { background: linear-gradient(135deg, #1fbf5b, #14a24a); box-shadow: 0 10px 20px rgba(20,162,74,.3); }
+
+    /* akordeon (SnK & FAQ) */
+    .acc { display: flex; flex-direction: column; gap: 12px; }
+    .acc details { background: rgba(255,255,255,.95); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-sm); transition: border-color .25s, box-shadow .25s; }
+    .acc details[open] { border-color: var(--border-blue); box-shadow: var(--shadow-md); }
+    .acc summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 18px; font-weight: 700; font-size: 15px; color: var(--text); }
+    .acc summary::-webkit-details-marker { display: none; }
+    .acc summary .lt { flex-shrink: 0; width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, var(--sky), var(--blue)); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 14px; }
+    .acc summary .q { flex: 1; }
+    .acc summary .chev { font-size: 11px; color: var(--blue); transition: transform .25s; }
+    .acc details[open] summary .chev { transform: rotate(180deg); }
+    .acc .acc-body { padding: 0 18px 18px 60px; font-size: 14px; color: var(--text-mid); line-height: 1.7; }
+    .acc .acc-body ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .acc .acc-body li { display: flex; gap: 9px; align-items: flex-start; }
+    .acc .acc-body li::before { content: ''; flex-shrink: 0; width: 7px; height: 7px; margin-top: 9px; border-radius: 50%; background: var(--blue); }
+    .acc .acc-body b { color: var(--text); }
+    .tos-intro { background: linear-gradient(135deg, #fff, var(--surface-2)); border: 1px solid var(--border-blue); border-radius: var(--radius-sm); padding: 14px 18px; font-size: 14px; color: var(--text-mid); margin-bottom: 16px; display: flex; gap: 12px; align-items: flex-start; }
+    .tos-intro i { color: var(--blue); margin-top: 4px; }
+
+    /* customer support */
+    .cs-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: rgba(255,255,255,.95); border: 1px solid var(--border-blue); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-sm); }
+    .cs-left { display: flex; align-items: center; gap: 16px; }
+    .cs-left .sec-ic { width: 54px; height: 54px; font-size: 24px; background: linear-gradient(135deg, #1fbf5b, #14a24a); box-shadow: 0 10px 20px rgba(20,162,74,.3); }
+    .cs-left b { font-family: var(--font-head); font-size: 19px; display: block; }
+    .cs-left span { font-size: 13.5px; color: var(--text-muted); }
+
+    /* ——— CTA AKHIR ——— */
+    .cta-final { position: relative; overflow: hidden; margin: 0 0 80px; border-radius: 30px; padding: 54px 32px; text-align: center; color: #fff; background: linear-gradient(135deg, #16328f 0%, #1f55e0 55%, #2a8ff0 100%); box-shadow: 0 24px 50px rgba(31,85,224,.35); }
+    .cta-final::before, .cta-final::after { content: ''; position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.2), transparent 70%); pointer-events: none; }
+    .cta-final::before { width: 380px; height: 380px; top: -170px; right: -90px; }
+    .cta-final::after { width: 300px; height: 300px; bottom: -150px; left: -80px; }
+    .cta-final > * { position: relative; }
+    .cta-final h2 { font-family: var(--font-head); font-size: clamp(26px, 4.5vw, 38px); font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+    .cta-final p { max-width: 520px; margin: 0 auto 28px; color: #d9e7ff; font-size: 15px; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .cta-btns .btn-link { padding: 15px 26px; font-size: 15px; }
+    .cta-btns .btn-link.light { background: #fff; color: var(--blue-dim); box-shadow: 0 12px 24px rgba(10,30,100,.3); }
+    .cta-btns .btn-link.glass { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); box-shadow: none; }
+
+    /* ——— MODAL (Kebijakan Privasi) ——— */
+    dialog.modal { border: 0; border-radius: 26px; padding: 0; width: min(680px, calc(100vw - 32px)); max-height: 86vh; box-shadow: 0 30px 80px rgba(18,37,77,.4); color: var(--text); background: #fff; overflow: hidden; margin: auto; }
+    dialog.modal::backdrop { background: rgba(18,37,77,.55); backdrop-filter: blur(4px); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #f3f8ff, #fff); }
+    .modal-head b { font-family: var(--font-head); font-size: 20px; }
+    .modal-x { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--border); background: #fff; cursor: pointer; color: var(--text-mid); font-size: 15px; }
+    .modal-x:hover { color: var(--blue); border-color: var(--border-blue); }
+    .modal-body { padding: 22px 24px 28px; overflow-y: auto; max-height: calc(86vh - 80px); font-size: 14px; color: var(--text-mid); line-height: 1.75; }
+    .modal-body h4 { font-family: var(--font-head); font-size: 15.5px; color: var(--text); margin: 18px 0 6px; }
+    .modal-body h4:first-child { margin-top: 0; }
+    .modal-body ul { padding-left: 20px; }
+    .footer-links button { background: none; border: 0; padding: 0; font: inherit; color: #d2e2ff; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; transition: color .2s, padding-left .2s; }
+    .footer-links button:hover { color: #fff; padding-left: 4px; }
+
+    @media (max-width: 860px) {
+      .perks { grid-template-columns: repeat(2, 1fr); }
+      .video-card { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 600px) {
+      .sec-grid { grid-template-columns: 1fr; }
+      .perks { grid-template-columns: 1fr; }
+      .acc .acc-body { padding-left: 18px; }
+      .cta-final { padding: 40px 20px; border-radius: 24px; }
+    }
+
+
+    /* ——— HERO COMPACT ——— */
+    .hero2 { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; padding: 46px 0 52px; }
+    .hero2-text { max-width: 560px; }
+    .hero2 .hero-title { font-size: clamp(26px, 4.2vw, 42px); text-align: left; margin-bottom: 12px; }
+    .hero2 .hero-sub { text-align: left; margin: 0 0 20px; font-size: 15px; max-width: 440px; }
+    .hero2-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hstat { min-width: 92px; padding: 10px 16px; text-align: center; background: rgba(255,255,255,.82); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-sm); }
+    .hstat b { display: block; font-family: var(--font-head); font-size: 18px; color: var(--text); line-height: 1.3; }
+    .hstat b i { color: var(--gold); font-size: 13px; margin-left: 2px; }
+    .hstat span { font-size: 11.5px; color: var(--text-muted); }
+
+    /* ——— VIEWS / HALAMAN ——— */
+    .view[hidden] { display: none; }
+    .nav-link.active { background: var(--surface-3); color: var(--blue); }
+    .page-hero { position: relative; z-index: 1; text-align: center; color: #fff; padding: 44px 0 40px; background: linear-gradient(135deg, var(--sky), var(--blue)); }
+    .page-label { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; opacity: .85; margin-bottom: 6px; }
+    .page-hero h1 { font-family: var(--font-head); font-size: clamp(26px, 4.5vw, 38px); line-height: 1.2; }
+    .page-hero p { margin-top: 6px; font-size: 14.5px; opacity: .92; }
+    .page-body { padding-top: 38px; padding-bottom: 70px; max-width: 920px; }
+    .page-body .info-block { margin-bottom: 40px; }
+    .products.best { margin-bottom: 52px; }
+    .doc-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow-sm); font-size: 14.5px; color: var(--text-mid); line-height: 1.8; }
+    .doc-card h4 { font-family: var(--font-head); font-size: 17px; color: var(--text); margin: 22px 0 6px; }
+    .doc-card h4:first-child { margin-top: 0; }
+    .doc-card ul { padding-left: 22px; }
+    @media (max-width: 768px) {
+      .nav-inner { flex-wrap: wrap; row-gap: 6px; }
+      .nav-actions { width: 100%; overflow-x: auto; gap: 2px; padding-bottom: 2px; }
+      .nav-link:not(.cta) { display: inline-flex !important; padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+      .nav-link.cta { margin-left: auto; white-space: nowrap; }
+      .hero2 { padding: 32px 0 40px; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .bg, .blob, .particle, .hero-title span, .hero-eyebrow i, .ticker-track, .testi-track, footer::before, .prod { animation: none !important; }
@@ -412,16 +548,18 @@
         ANAK EMAK STORE
       </a>
       <div class="nav-actions">
-        <a class="nav-link" href="#produk" data-go="akun">Akun</a>
-        <a class="nav-link" href="#produk" data-go="skin">Skin</a>
-        <a class="nav-link" href="#produk" data-go="cape">Cape</a>
-        <a class="nav-link" href="#produk" data-go="server">Server</a>
+        <a class="nav-link" href="#beranda" data-view="beranda">Beranda</a>
+        <a class="nav-link" href="#bantuan" data-view="bantuan">Bantuan</a>
+        <a class="nav-link" href="#snk" data-view="snk">SnK</a>
+        <a class="nav-link" href="#faq" data-view="faq">FAQ</a>
+        <a class="nav-link" href="https://wa.me/6283192215487?text=Halo%20Min,%20saya%20mau%20jual%20akun" target="_blank" rel="noopener">Jual Akun</a>
         <a class="nav-link cta" href="https://wa.me/6283192215487?text=Halo%20Min,%20saya%20mau%20tanya%20tentang%20toko" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat</a>
       </div>
     </div>
   </div>
 </nav>
 
+<div class="view" id="view-beranda">
 <section class="hero-wrap" id="top">
 
   <!-- 🖼️ BACKGROUND SAMPUL HERO
@@ -437,27 +575,17 @@
   </div>
 
 <div class="wrap">
-  <div class="hero">
-    <div class="hero-eyebrow"><i class="fas fa-bolt"></i> Flash Sale Aktif</div>
-    <h1 class="hero-title">Semua Kebutuhan Minecraft Kamu<br><span>Ada Disini!</span></h1>
-    <p class="hero-sub">Permanent account, lisensi Bedrock, skin custom, sampai cape eksklusif. Proses cepat, harga bersahabat, bergaransi.</p>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <div class="hero-stat-num">1.9rb<span>+</span></div>
-        <div class="hero-stat-label">Pesanan Selesai</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">100<span>%</span></div>
-        <div class="hero-stat-label">Garansi Aktif</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">24<span>/7</span></div>
-        <div class="hero-stat-label">Layanan CS</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">4.9<span>★</span></div>
-        <div class="hero-stat-label">Rating Rata-rata</div>
-      </div>
+  <div class="hero2">
+    <div class="hero2-text">
+      <h1 class="hero-title">Semua Kebutuhan Minecraft<br><span>Ada Disini!</span></h1>
+      <p class="hero-sub">Akun permanen, skin, cape, dan server. Proses cepat & bergaransi.</p>
+      <a class="btn-link" href="#produk" data-go="all">BELI SEKARANG <i class="fas fa-chevron-right" style="font-size:11px"></i></a>
+    </div>
+    <div class="hero2-stats">
+      <div class="hstat"><b>1.9rb+</b><span>Pesanan</span></div>
+      <div class="hstat"><b>100%</b><span>Garansi</span></div>
+      <div class="hstat"><b>24/7</b><span>Layanan CS</span></div>
+      <div class="hstat"><b>4.9<i class="fas fa-star"></i></b><span>Rating</span></div>
     </div>
   </div>
 </div>
@@ -468,17 +596,35 @@
 
 <div class="wrap">
 
+  <!-- PRODUK TERLARIS -->
+  <div class="section-header" id="terlaris">
+    <div>
+      <div class="section-label">Pilihan Favorit</div>
+      <div class="section-title">Produk Terlaris</div>
+    </div>
+    <span class="tag tag-blue"><i class="fas fa-fire"></i> Paling Dicari</span>
+  </div>
+  <div class="products best" id="bestsellers"></div>
+
   <!-- PRODUCTS -->
   <div class="section-header" id="produk">
     <div>
-      <div class="section-label">Produk Unggulan</div>
-      <div class="section-title">Pilih Produk Kamu</div>
+      <div class="section-label">Kategori Produk</div>
+      <div class="section-title">Pilih Kategori</div>
     </div>
     <span class="tag tag-blue"><i class="fas fa-fire"></i> Stok Terbatas</span>
   </div>
 
   <div class="chips" id="chips"></div>
   <div id="catalog"></div>
+
+  <!-- KEUNGGULAN -->
+  <div class="perks">
+    <div class="perk"><div class="perk-ic"><i class="fas fa-check"></i></div><b>FULL AKSES</b><p>Email & data akun jadi milikmu (bisa diubah).</p></div>
+    <div class="perk"><div class="perk-ic"><i class="fas fa-check"></i></div><b>PERMANENT ACCOUNT</b><p>Bukan gamepass.</p></div>
+    <div class="perk"><div class="perk-ic"><i class="fas fa-check"></i></div><b>GARANSI DIAJARIN SAMPAI BISA</b><p>Aman, tenang beli di sini.</p></div>
+    <div class="perk"><div class="perk-ic"><i class="fas fa-check"></i></div><b>JAVA & BEDROCK MICROSOFT LICENSE</b><p>Bisa main di semua platform.</p></div>
+  </div>
 
   <!-- TESTIMONIALS -->
   <div class="testi-section">
@@ -498,6 +644,142 @@
     </div>
   </div>
 
+  <!-- CTA AKHIR -->
+  <div class="cta-final" id="cta">
+    <h2>Siap Upgrade Minecraft Kamu?</h2>
+    <p>Akun permanen, skin, dan cape pilihan kamu siap diproses. Proses cepat, bergaransi, dan diajarin sampai bisa!</p>
+    <div class="cta-btns">
+      <a class="btn-link light" href="#produk" data-go="all"><i class="fas fa-cart-shopping"></i> Belanja Sekarang</a>
+      <a class="btn-link wa" href="https://wa.me/6283192215487?text=Halo%20Min,%20saya%20mau%20pesan" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat Admin</a>
+      <a class="btn-link glass" href="https://discord.gg/9Cvh6Hqfkh" target="_blank" rel="noopener"><i class="fab fa-discord"></i> Gabung Discord</a>
+    </div>
+  </div>
+
+</div>
+</div><!-- /view-beranda -->
+
+<div class="view" id="view-bantuan" hidden>
+  <div class="page-hero"><div class="wrap"><div class="page-label">Bantuan</div><h1>Prosedur & Tutorial Login</h1><p>Baca dulu 1 menit, biar ordermu tenang.</p></div></div>
+  <div class="wrap page-body">
+<!-- PROSEDUR KEAMANAN & TRANSAKSI -->
+  <div class="info-block" id="keamanan">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Baca Dulu Sebelum Beli</div>
+        <div class="section-title">Prosedur Keamanan & Transaksi</div>
+      </div>
+      <span class="tag tag-blue"><i class="fas fa-shield-alt"></i> Penting</span>
+    </div>
+    <p class="info-lead">Demi menjaga keamanan akun dan kenyamanan bersama, mohon perhatikan poin-poin krusial berikut sebelum melakukan transaksi.</p>
+    <div class="sec-grid">
+      <div class="sec-card"><div class="sec-ic"><i class="fas fa-lock"></i></div><div><b>Prosedur Login</b><p>Sangat disarankan untuk login ke akun MFA menggunakan <b>Email Kode</b>.</p></div></div>
+      <div class="sec-card warn"><div class="sec-ic"><i class="fas fa-ban"></i></div><div><b>Peringatan Sistem</b><p>Kami tidak menyarankan penggunaan kata sandi secara langsung karena potensi bug sistem Microsoft yang dapat mengakibatkan akun terkunci (Locked).</p></div></div>
+      <div class="sec-card"><div class="sec-ic"><i class="fas fa-shield-halved"></i></div><div><b>Keamanan Transaksi</b><p>Kami <b>TIDAK MELAYANI</b> transaksi di luar sistem Ticket Discord atau Situs Resmi. Waspada terhadap pihak yang mengatasnamakan kami di platform lain.</p></div></div>
+      <div class="sec-card danger"><div class="sec-ic"><i class="fas fa-ban"></i></div><div><b>Penyalahgunaan</b><p>Segala bentuk penipuan atau chargeback sepihak akan berakibat <b>BANNED PERMANEN</b>.</p></div></div>
+    </div>
+  </div>
+
+  <!-- CARA AMANIN AKUN -->
+  <div class="info-block" id="amankan-akun">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Tutorial</div>
+        <div class="section-title">Tutorial Login & Cara Amanin Akun</div>
+      </div>
+      <span class="tag tag-blue"><i class="fab fa-youtube"></i> Video</span>
+    </div>
+    <div class="video-card">
+      <div class="video-frame" id="videoFrame" data-vid="YW4ncktLbuM">
+        <img src="https://i.ytimg.com/vi/YW4ncktLbuM/hqdefault.jpg" alt="Video cara amanin akun" loading="lazy" onerror="this.remove()">
+        <button class="video-play" type="button" aria-label="Putar video"><span><i class="fas fa-play"></i></span></button>
+      </div>
+      <div class="video-info">
+        <b>Amankan akunmu sekarang</b>
+        <p>Setelah akun kamu terima, segera ganti Email, Password, dan aktifkan 2FA. Tonton panduan lengkapnya di video ini.</p>
+        <a class="btn-link" href="https://youtu.be/YW4ncktLbuM?si=oKu8YZKj-Qg3MTDS" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Buka di YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER SUPPORT -->
+  <div class="info-block" id="support">
+    <div class="cs-card">
+      <div class="cs-left">
+        <div class="sec-ic"><i class="fab fa-whatsapp"></i></div>
+        <div><b>Customer Support</b><span>Ada kendala atau pertanyaan? Tim CS siap membantu kamu.</span></div>
+      </div>
+      <a class="btn-link wa" href="https://wa.me/6283192215487?text=Halo%20Min,%20saya%20butuh%20bantuan" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Dapatkan Bantuan CS</a>
+    </div>
+  </div>
+
+
+  </div>
+</div>
+<div class="view" id="view-snk" hidden>
+  <div class="page-hero"><div class="wrap"><div class="page-label">Syarat & Ketentuan</div><h1>Ketentuan Layanan (ToS)</h1><p>anakemakstore.id</p></div></div>
+  <div class="wrap page-body">
+<!-- SYARAT & KETENTUAN -->
+  <div class="info-block" id="snk">
+    <div class="tos-intro"><i class="fas fa-circle-info"></i><span>Dengan melakukan transaksi, pembeli dianggap telah membaca, memahami, dan menyetujui seluruh ketentuan di bawah ini demi kenyamanan bersama.</span></div>
+    <div class="acc">
+      <details open><summary><span class="lt">A</span><span class="q">UMUM</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body"><ul><li>Pembelian berarti setuju dengan seluruh aturan yang berlaku.</li><li>Disarankan tidak lanjut transaksi jika ada poin yang tidak disetujui.</li></ul></div></details>
+      <details><summary><span class="lt">B</span><span class="q">AKUN & KEAMANAN</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body"><ul><li>Pembeli wajib segera mengamankan akun (Ganti Email, PW, & Aktifkan 2FA).</li><li>Kelalaian pembeli dalam menjaga akun bukan tanggung jawab kami.</li><li>Masalah akibat human error (lupa PW, akun terkunci) tidak ditanggung.</li></ul></div></details>
+      <details><summary><span class="lt">C</span><span class="q">GARANSI & PENGGANTIAN</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body"><ul><li>Garansi <b>AKUN LOCK</b> berlaku <b>2 HARI</b> sejak transaksi selesai.</li><li>Hanya berlaku untuk masalah teknis dari pihak kami.</li><li>Solusi berupa ganti akun (selama stok ada), <b>BUKAN REFUND</b>.</li><li>Garansi hangus jika terjadi penyalahgunaan atau pelanggaran aturan platform.</li></ul></div></details>
+      <details><summary><span class="lt">D</span><span class="q">KEBIJAKAN REFUND</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body"><ul><li>Refund tidak disediakan secara umum.</li><li>Data akun yang sudah diubah (Email/PW) tidak bisa di-refund.</li></ul></div></details>
+      <details><summary><span class="lt">E</span><span class="q">PENYALAHGUNAAN</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body"><ul><li>Segala bentuk penipuan atau chargeback sepihak akan berakibat <b>BANNED PERMANEN</b>.</li></ul></div></details>
+    </div>
+  </div>
+
+  
+  </div>
+</div>
+<div class="view" id="view-faq" hidden>
+  <div class="page-hero"><div class="wrap"><div class="page-label">Pertanyaan Umum</div><h1>FAQ</h1><p>Jawaban singkat untuk pertanyaan yang sering ditanyakan.</p></div></div>
+  <div class="wrap page-body">
+<!-- FAQ -->
+  <div class="info-block" id="faq">
+    <div class="acc">
+      <details><summary><span class="q">Bagaimana cara beli?</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body" style="padding-left:18px">Pilih produk di katalog, klik <b>Beli Sekarang</b>, lalu ikuti arahan admin sampai transaksi selesai.</div></details>
+      <details><summary><span class="q">Apakah email dan data akun bisa diubah?</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body" style="padding-left:18px">Bisa. Kamu mendapat <b>FULL AKSES</b>, jadi email & data akun jadi milikmu. Segera ganti Email, Password, dan aktifkan 2FA setelah akun diterima.</div></details>
+      <details><summary><span class="q">Kenapa disarankan login pakai Email Kode?</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body" style="padding-left:18px">Login ke akun MFA dengan Email Kode lebih disarankan karena penggunaan kata sandi langsung berpotensi memicu bug sistem Microsoft yang bisa membuat akun terkunci (Locked).</div></details>
+      <details><summary><span class="q">Berapa lama garansinya?</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body" style="padding-left:18px">Garansi <b>AKUN LOCK</b> berlaku 2 hari sejak transaksi selesai, khusus untuk masalah teknis dari pihak kami. Solusinya berupa ganti akun selama stok ada.</div></details>
+      <details><summary><span class="q">Apakah bisa refund?</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body" style="padding-left:18px">Refund tidak disediakan secara umum, dan data akun yang sudah diubah (Email/PW) tidak bisa di-refund. Detail lengkap ada di bagian Ketentuan Layanan di atas.</div></details>
+      <details><summary><span class="q">Apakah akunnya permanen? Bisa main di semua platform?</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body" style="padding-left:18px">Ya, <b>PERMANENT ACCOUNT</b> (bukan gamepass) dengan lisensi Java & Bedrock Microsoft, jadi bisa dimainkan di semua platform.</div></details>
+      <details><summary><span class="q">Boleh transaksi lewat platform lain?</span><i class="fas fa-chevron-down chev"></i></summary>
+        <div class="acc-body" style="padding-left:18px">Kami tidak melayani transaksi di luar sistem Ticket Discord atau Situs Resmi. Waspada terhadap pihak yang mengatasnamakan kami di platform lain.</div></details>
+    </div>
+  </div>
+
+  
+  </div>
+</div>
+<div class="view" id="view-privasi" hidden>
+  <div class="page-hero"><div class="wrap"><div class="page-label">Legal</div><h1>Kebijakan Privasi</h1><p>Cara kami menjaga data kamu.</p></div></div>
+  <div class="wrap page-body">
+<div class="doc-card">
+    <h4>1. Data yang Kami Kumpulkan</h4>
+    <p>Kami hanya mengumpulkan data yang diperlukan untuk memproses pesanan, seperti nama/username, nomor kontak (WhatsApp/Discord), serta detail pesanan.</p>
+    <h4>2. Penggunaan Data</h4>
+    <ul><li>Memproses dan mengirimkan pesanan.</li><li>Memberikan layanan garansi dan bantuan Customer Support.</li><li>Mencegah penipuan dan penyalahgunaan.</li></ul>
+    <h4>3. Pembagian Data</h4>
+    <p>Kami tidak menjual atau menyewakan data pribadi pembeli kepada pihak lain. Data hanya dibagikan bila diperlukan untuk proses pembayaran atau diwajibkan oleh hukum.</p>
+    <h4>4. Keamanan</h4>
+    <p>Kami berupaya menjaga data pembeli dengan wajar. Pembeli juga bertanggung jawab mengamankan akun miliknya (ganti Email, Password, dan aktifkan 2FA).</p>
+    <h4>5. Kontak</h4>
+    <p>Pertanyaan terkait privasi dapat disampaikan melalui Customer Support WhatsApp kami.</p>
+  </div>
+  </div>
 </div>
 
 <!-- FOOTER -->
@@ -519,10 +801,20 @@
         <div class="footer-h">Kategori</div>
         <ul class="footer-links">
           <li><a data-go="akun"><i class="fas fa-user-circle"></i> Akun Minecraft</a></li>
-          <li><a data-go="skin"><i class="fas fa-palette"></i> Skin</a></li>
-          <li><a data-go="cape"><i class="fas fa-flag"></i> Cape</a></li>
+          <li><a data-go="skin"><i class="fas fa-shirt"></i> Skin</a></li>
+          <li><a data-go="cape"><svg class="ico-cape" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l3 4 3 15c-3.2-1.6-6.5-2.3-10-2.3S5.200 19.400 2 21L5 6z"/><circle cx="12" cy="5.200" r="1.300" fill="#fff" fill-opacity=".85"/></svg> Cape</a></li>
           <li><a data-go="server"><i class="fas fa-server"></i> Server</a></li>
           <li><a href="https://wa.me/6283192215487?text=Halo%20Min,%20saya%20mau%20tanya%20tentang%20toko" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp +62 831-9221-5487</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">Bantuan</div>
+        <ul class="footer-links">
+          <li><a href="#snk"><i class="fas fa-scroll"></i> Syarat & Ketentuan</a></li>
+          <li><a href="#faq"><i class="fas fa-circle-question"></i> FAQ</a></li>
+          <li><a href="#bantuan"><i class="fas fa-lock"></i> Tutorial Login & Amanin Akun</a></li>
+          <li><a href="#privasi"><i class="fas fa-user-shield"></i> Kebijakan Privasi</a></li>
+          <li><a href="#bantuan"><i class="fas fa-headset"></i> Dapatkan Bantuan CS</a></li>
         </ul>
       </div>
       <div>
@@ -565,6 +857,17 @@
     ['Builder', 'cape-builder.png', '50+', '4.8', 16, 15000],
   ];
 
+  // ➕ CARA TAMBAH PRODUK: salin salah satu blok di bawah, tempel di dalam array `products`, lalu ubah isinya.
+  //   group  : 'akun' | 'skin' | 'cape' | 'server'   (kategori; bisa tambah kategori baru di `groups`)
+  //   img    : nama file poster (taruh di folder poster/)
+  //   desc   : teks biasa ATAU ul([ 'poin 1', 'poin 2' ])
+  //   price  : angka (null = "Chat Admin"), old = harga coret (opsional), from: true = "Mulai Rp ..."
+  //   {
+  //     group: 'akun', tag: 'Label Kecil', name: 'Nama Produk', img: 'nama-file.png',
+  //     hot: '🔥 Baru', rating: '5.0', sold: '0+', stock: 10,
+  //     desc: ul(['Poin keunggulan 1', 'Poin keunggulan 2']),
+  //     price: 50000, old: 80000
+  //   },
   const products = [
     // ——— AKUN ———
     {
@@ -606,6 +909,16 @@
       desc: 'Minecraft Realms: server pribadi untuk main bareng teman-temanmu.',
       price: 50000
     },
+    {
+      group: 'server', tag: 'Jasa Website', name: 'Jasa Pembuatan Website Server',
+      img: 'jasa-website-server.png',      // 📷 POSTER
+      hot: '🛠️ Jasa', instant: false, cta: 'Konsultasi Sekarang',
+      desc: ul([
+        '<b>WEBSITE UNTUK SERVER MINECRAFT-MU</b>',
+        '<b>SESUAI KEBUTUHAN</b> — detail & harga dibicarakan lewat chat admin'
+      ]),
+      price: null
+    },
 
     // ——— SKIN ———
     {
@@ -639,10 +952,14 @@
 
   const groups = {
     akun: { title: 'Akun Minecraft', sub: 'Java & Bedrock, Bedrock for Windows, Microsoft Kosongan', icon: 'fa-user-circle', chip: 'Akun' },
-    skin: { title: 'Skin', sub: 'Custom Skin & Hybrid Skin', icon: 'fa-palette', chip: 'Skin' },
-    cape: { title: 'Cape', sub: 'Home, Menace, Copper, Aurora, Builder', icon: 'fa-flag', chip: 'Cape' },
-    server: { title: 'Server', sub: 'Minecraft Realms', icon: 'fa-server', chip: 'Server' },
+    skin: { title: 'Skin', sub: 'Custom Skin & Hybrid Skin', icon: 'fa-shirt', chip: 'Skin' },   // skin = baju
+    cape: { title: 'Cape', sub: 'Home, Menace, Copper, Aurora, Builder', icon: 'cape', chip: 'Cape' }, // cape = jubah
+    server: { title: 'Server', sub: 'Minecraft Realms & Jasa Pembuatan Website Server', icon: 'fa-server', chip: 'Server' },
   };
+
+  // ikon kategori: 'cape' = ikon jubah (SVG kustom), lainnya = Font Awesome
+  const CAPE_ICON = '<svg class=\"ico-cape\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 2h8l3 4 3 15c-3.2-1.6-6.5-2.3-10-2.3S5.200 19.400 2 21L5 6z\"/><circle cx=\"12\" cy=\"5.200\" r=\"1.300\" fill=\"#fff\" fill-opacity=\".85\"/></svg>';
+  const iconHtml = ic => ic === 'cape' ? CAPE_ICON : `<i class="fas ${ic}"></i>`;
 
   const rp = n => 'Rp ' + n.toLocaleString('id-ID');
   const rb = n => Math.round(n / 1000) + 'rb';
@@ -650,7 +967,7 @@
   function buildProduct(p, i) {
     const hasOld = p.price && p.old && p.old > p.price;
     const pct = hasOld ? Math.round((1 - p.price / p.old) * 100) : 0;
-    const msg = encodeURIComponent(`Halo Min, saya mau beli ${p.name}`);
+    const msg = encodeURIComponent(`Halo Min, saya mau ${p.cta ? 'konsultasi' : 'beli'} ${p.name}`);
 
     const priceHtml = p.price
       ? `<span class="price">${p.from ? '<small>Mulai</small>' : ''}${rp(p.price)}</span>`
@@ -671,20 +988,20 @@
           ${p.hot ? `<span class="hot">${p.hot}</span>` : ''}
         </div>
         <div class="prod-body">
-          <span class="cat-pill"><i class="fas fa-gem"></i> ${p.tag}</span>
+          <span class="cat-pill">${iconHtml((groups[p.group] || {}).icon || 'fa-gem')} ${p.tag}</span>
           <div class="prod-name">${p.name}</div>
           ${p.desc ? `<details class="more"><summary>Lihat detail <i class="fas fa-chevron-down"></i></summary><div class="prod-desc">${p.desc}</div></details>` : ''}
           <div class="meta-row">
-            <span class="instant"><i class="fas fa-bolt"></i><b>PROSES<br>INSTANT</b></span>
-            <span class="rate"><i class="fas fa-star"></i> ${p.rating}</span>
-            <span class="sep"></span>
-            <span>${p.sold} terjual</span>
+            ${p.instant === false ? '' : '<span class="instant"><i class="fas fa-bolt"></i><b>PROSES<br>INSTANT</b></span>'}
+            ${p.rating ? `<span class="rate"><i class="fas fa-star"></i> ${p.rating}</span>` : ''}
+            ${p.rating && p.sold ? '<span class="sep"></span>' : ''}
+            ${p.sold ? `<span>${p.sold} terjual</span>` : ''}
           </div>
           <div class="price-block">
             <div class="old-line">${hasOld ? `<span class="old-price">${rp(p.old)}</span><span class="save">Hemat ${rb(p.old - p.price)}</span>` : ''}</div>
             <div class="price-line">${priceHtml}${p.stock ? `<span class="stock">Sisa ${p.stock}</span>` : ''}</div>
           </div>
-          <a class="buy" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener"><i class="fas fa-cart-shopping"></i> Beli Sekarang</a>
+          <a class="buy" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener"><i class="fas fa-cart-shopping"></i> ${p.cta || 'Beli Sekarang'}</a>
         </div>
       </div>`;
   }
@@ -703,7 +1020,7 @@
     return `
       <div class="cat-group" data-group="${key}" id="cat-${key}">
         <div class="group-head">
-          <div class="group-icon"><i class="fas ${g.icon}"></i></div>
+          <div class="group-icon">${iconHtml(g.icon)}</div>
           <div><div class="group-title">${g.title}</div><div class="group-sub">${g.sub}</div></div>
         </div>
         ${g.soon
@@ -717,6 +1034,10 @@
       </div>`;
   }).join('');
 
+  // produk terlaris (urutan sesuai daftar)
+  const BEST = ['MC Java & Bedrock Account', 'Minecraft Bedrock Windows', 'Minecraft Realms', 'Custom Skin'];
+  document.getElementById('bestsellers').innerHTML = BEST.map(n => products.find(p => p.name === n)).filter(Boolean).map(buildProduct).join('');
+
   document.querySelectorAll('.poster img[data-file]').forEach(img => {
     const f = img.dataset.file;
     srcChain(img, ['poster/' + f, f]);
@@ -727,9 +1048,10 @@
   const chips = document.getElementById('chips');
   const chipDefs = [{ key: 'all', label: 'Semua', icon: 'fa-border-all', count: products.length },
     ...Object.entries(groups).map(([k, g]) => ({ key: k, label: g.chip, icon: g.icon, count: products.filter(p => p.group === k).length, soon: !!g.soon }))];
-  chips.innerHTML = chipDefs.map(c => `<button class="chip ${c.key === 'all' ? 'active' : ''}" data-filter="${c.key}"><i class="fas ${c.icon}"></i> ${c.label} <span class="count${c.soon ? ' soon' : ''}">${c.soon ? 'Soon' : c.count}</span></button>`).join('');
+  chips.innerHTML = chipDefs.map(c => `<button class="chip ${c.key === 'all' ? 'active' : ''}" data-filter="${c.key}">${iconHtml(c.icon)} ${c.label} <span class="count${c.soon ? ' soon' : ''}">${c.soon ? 'Soon' : c.count}</span></button>`).join('');
 
   function setFilter(key, scroll) {
+    if (typeof showView === 'function') showView('beranda');
     document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.filter === key));
     document.querySelectorAll('.cat-group').forEach(g => g.classList.toggle('hidden', key !== 'all' && g.dataset.group !== key));
     if (scroll) document.getElementById('produk').scrollIntoView({ behavior: 'smooth' });
@@ -742,6 +1064,32 @@
     e.preventDefault();
     setFilter(a.dataset.go, true);
   }));
+
+  // ——— ROUTER HALAMAN (hash) ———
+  const VIEWS = ['beranda', 'bantuan', 'snk', 'faq', 'privasi'];
+  const ALIAS = { 'amankan-akun': 'bantuan', support: 'bantuan', keamanan: 'bantuan' };
+  function showView(name, scroll) {
+    VIEWS.forEach(v => { const el = document.getElementById('view-' + v); if (el) el.hidden = v !== name; });
+    document.querySelectorAll('.nav-link[data-view]').forEach(a => a.classList.toggle('active', a.dataset.view === name));
+    if (scroll) window.scrollTo({ top: 0 });
+  }
+  function route() {
+    const h = location.hash.slice(1);
+    const v = ALIAS[h] || h;
+    if (VIEWS.includes(v)) { showView(v, true); if (h !== v && document.getElementById(h)) document.getElementById(h).scrollIntoView(); return; }
+    showView('beranda');
+    if (h && document.getElementById(h)) document.getElementById(h).scrollIntoView();
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // ——— VIDEO ———
+  (function () {
+    const vf = document.getElementById('videoFrame');
+    if (vf) vf.querySelector('.video-play').addEventListener('click', () => {
+      vf.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vf.dataset.vid}?autoplay=1&rel=0" title="Cara amanin akun" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    });
+  })();
 
   // ——— TESTIMONIALS ———
   // avatar: foto profil pembeli | screenshot: bukti chat | platform: 'wa' / 'tg' / 'ig'
